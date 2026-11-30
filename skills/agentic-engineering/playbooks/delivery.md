@@ -2,7 +2,7 @@
 
 ทำท้ายทุก playbook ที่แก้โค้ด playbook ที่อ่านอย่างเดียวไม่ต้องทำ ระดับเบาทำแค่หัวข้อ Commit **ระดับกลางและเต็ม ทำต่อด้วย `playbooks/handoff.md` (คู่มือส่งมอบ) เสมอ** ก่อนรายงานจบงาน
 
-**ค่าเริ่มต้นคือ commit ในเครื่องบน branch งาน** push และเปิด PR เฉพาะเมื่อผู้ใช้ขอ หรือ `CLAUDE.md` ของโปรเจกต์บอกให้ทำ **บนคลาวด์ (`CLAUDE_CODE_REMOTE=true`) ให้ push branch งานก่อนจบ** เพราะ VM ถูกเรียกคืนได้ สิ่งที่ต้องหยุดรอยืนยันดูรายการเดียวใน SKILL.md ข้อ 5 เปิด PR ใช้ `playbooks/pull-request.md`
+**commit บน branch งาน แล้ว push branch งานได้เลยไม่ต้องถาม** (บนคลาวด์ `CLAUDE_CODE_REMOTE=true` ต้อง push ก่อนจบเสมอ เพราะ VM ถูกเรียกคืนได้) **เปิด PR และ merge ต้องถามก่อน** ตาม SKILL.md ข้อ 5 เปิด PR ใช้ `playbooks/pull-request.md`
 
 ## Worktree และ branch
 

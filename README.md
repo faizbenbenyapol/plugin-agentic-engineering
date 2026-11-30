@@ -46,8 +46,6 @@ claude plugin install agentic-engineering@agentic-engineering
 
 **ลองจากโฟลเดอร์ในเครื่อง:** `claude --plugin-dir ./plugin-agentic-engineering`
 
-**ด่านงานอันตราย (เปิดเองเมื่อติดตั้ง ใช้ใน Claude Code):** hook `hooks/guard.sh` ดักคำสั่งเสี่ยงก่อนรัน เช่น SQL `DROP`/`DELETE`/`UPDATE`, migration, `git reset --hard`, force-push, push เข้า main, `rm -rf`, ติดตั้ง dependency, deploy, terraform/kubectl และการอ่าน `.env` แล้วให้ Claude Code หยุดถามคุณทุกครั้ง ส่วนคำสั่งทำลายเครื่อง (ลบทั้งเครื่อง ฟอร์แมตดิสก์) และการข้าม git hook ถูกปิดกั้น ปิดได้ด้วย env `AGENTIC_GUARD=off` ตอนเปิด Claude Code (ไม่แนะนำกับงานบริษัท)
-
 **สมองกลาง Obsidian (ไม่บังคับ):** ติดตั้งปลั๊กอินแยก [obsidian-brain](https://github.com/faizbenbenyapol/plugin-obsidian-ai-memory) แล้ว agentic-engineering จะเรียกมันทุก slice ที่เสร็จ ตอนพักงาน และตอนส่งมอบ ไม่ติดตั้งก็ทำงานได้ปกติ
 
 ติดตั้งแล้วสั่งงานตามปกติได้เลย เช่น "เพิ่มระบบคูปองหมดอายุให้ตะกร้า" hook ตอนเริ่ม session จะบอก Claude ให้จัดระดับงานและโหลดสิ่งที่ต้องใช้เอง
@@ -76,12 +74,11 @@ flowchart LR
 | กลาง (ค่าเริ่มต้น) | แก้บั๊ก ฟีเจอร์ทั่วไป รีแฟกเตอร์ | โหลดสกิลหลัก + สกิลสอน + playbook เดียว แล้วทำเอง (เปิด obsidian-brain ไว้จะจดลงสมองกลางให้) |
 | เต็ม | เงิน auth ข้อมูลผู้ใช้บน production แก้หลายโมดูล | รอยืนยันสเปก ร่างสองแบบ วิเคราะห์ผลกระทบ และส่ง `reviewer` ตรวจก่อนจบ |
 
-### กฎเหล็กสี่ข้อ
+### กฎเหล็กสามข้อ
 
 1. ไม่มีหลักฐานจากของจริง = ยังไม่เสร็จ
 2. ห้ามส่งโค้ดที่อธิบายไม่ได้
 3. ทุกบรรทัดที่ส่งต้องโยงกลับไปหาหลักฐานได้
-4. งานอันตรายต้องผ่านด่านทุกครั้ง แม้งานเบา (`references/danger-gate.md`)
 
 ### Playbook หนึ่งเล่มต่องาน
 
@@ -97,11 +94,11 @@ flowchart LR
 
 พิมพ์ **"เต็มกำลัง"** เมื่ออยากให้ใช้ agent และ references ได้เต็มที่ในงานนั้น
 
-### หยุดถามก่อนเสมอ
+### ถามก่อนแค่ 2 อย่าง
 
-merge เข้า branch หลัก · push หรือเปิด PR ที่ไม่ได้ขอ · force-push · deploy · ลบข้อมูล · migration ที่แตะข้อมูลจริง · ส่งข้อความถึงคนอื่น · ใช้เงิน · แก้ config ระบบจริง
+**เปิด PR · merge** ถ้าคุณยังไม่ได้สั่ง Claude จะถามหนึ่งบรรทัดก่อน ถ้าสั่งไว้แล้วทำได้เลย
 
-งานในรายการด่านอันตราย (ฐานข้อมูล migration การลบไฟล์ ประวัติ git deploy infra dependency config กลาง สัญญาที่คนอื่นเรียก ความลับ) Claude ต้องเช็กว่าคำสั่งชี้ไปที่ไหน (ไม่รู้ = ถือว่าเป็น production) ดูผลก่อน สำรองก่อน แล้วส่งการ์ดด่านให้คุณพิมพ์ `ยืนยัน …` ทีละการกระทำ อะไรที่ชี้ไป production หรือ branch หลัก Claude ห้ามรันเอง จะร่างคำสั่งให้คนที่มีสิทธิ์รัน
+นอกนั้นทำได้เลยไม่ต้องถาม ได้แก่ commit, push branch งาน, รันคำสั่ง, ติดตั้ง dependency, รัน migration, ลบไฟล์ และแก้ config แล้วสรุปสิ่งที่ทำไว้ใน "เสร็จขั้นที่ x/y" ส่วนข้อความถึงคนอื่น (แชท อีเมล คอมเมนต์ PR) ยังเป็นแค่ร่างให้คุณส่งเอง
 
 <details>
 <summary><b>ตั้งโจทย์ร่วมและถามกลับ (กล่องใส)</b></summary>
@@ -226,13 +223,12 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
   plugin.json            ข้อมูลปลั๊กอินและเลขเวอร์ชัน (ต้นทางเดียวของเวอร์ชัน)
   marketplace.json       ทำให้ repo นี้ติดตั้งผ่าน marketplace ได้
 hooks/
-  hooks.json             hook ตอนเริ่ม session และด่านอันตรายก่อนรันคำสั่ง
-  guard.sh               ดักคำสั่งเสี่ยง ให้ผู้ใช้กดอนุญาตเอง หรือปิดกั้น
+  hooks.json             hook ตอนเริ่ม session
   session-context.md     กฎสั้น ๆ ที่ถูกฉีดทุก session
 skills/
   agentic-engineering/   สกิลหลัก: กฎเหล็ก งบโควตา ระดับงาน รายงานจบงาน
     playbooks/           วิธีทำงานแต่ละแบบ 17 เล่ม
-    references/          เปิดเมื่อจำเป็น (danger-gate, code-quality, reporting, verification, design, principles, ...)
+    references/          เปิดเมื่อจำเป็น (code-quality, reporting, verification, design, principles, ...)
     scripts/log.sh       บันทึกการตัดสินใจในงานรันยาว
   learn-while-building/  โหมดสอน
   anti-ai-ui/            แนวทาง UI ที่ไม่ดูเหมือนงาน AI + typography ภาษาไทย
@@ -266,6 +262,14 @@ CLAUDE.md                กฎของ repo สำหรับคนและ 
 ## ประวัติการเปลี่ยน
 
 ดาวน์โหลดไฟล์ติดตั้งของแต่ละเวอร์ชันได้ที่ [Releases](https://github.com/faizbenbenyapol/plugin-agentic-engineering/releases) ข้อความใต้หัวข้อแต่ละเวอร์ชันคือโน้ตของ release นั้น
+
+### 0.18.0
+
+- **ถามน้อยลง:** ถามก่อนแค่ 2 อย่าง คือเปิด PR และ merge ถ้าคุณยังไม่ได้สั่งในแชท นอกนั้นทำได้เลยไม่ต้องถาม ได้แก่ commit, push branch งาน, รันคำสั่ง, ติดตั้งหรืออัปเกรด dependency, รัน migration, ลบไฟล์ และแก้ config แล้วสรุปไว้ในรายงานของขั้นนั้น
+- **เอาด่านงานอันตรายของ 0.17 ออก** ทั้ง `references/danger-gate.md` และ hook `hooks/guard.sh` ที่ให้ Claude Code หยุดถามแทบทุกคำสั่ง จนงานเดินไม่ได้
+- รายการ "หยุดรอยืนยันเสมอ" เดิมใน SKILL.md ข้อ 5 ถูกแทนด้วยกติกาใหม่นี้ playbook ที่อ้างถึง (delivery, pull-request, kickoff, autonomous-run, team-work, prototype, handoff, reporting) แก้ตามแล้ว
+- ยังเหมือนเดิม: ข้อความถึงคนอื่นเป็นแค่ร่างให้ผู้ใช้ส่งเอง, repo ของทีมห้าม push เข้า branch หลัก (ให้ผ่าน PR), บนคลาวด์ push branch งานก่อนจบ
+- ถ้าหลังอัปเดตแล้ว Claude Code ยังถามก่อนรันคำสั่ง นั่นคือระบบสิทธิ์ของ Claude Code เอง ไม่ใช่ปลั๊กอิน ตั้งได้ใน `permissions.allow` ของ `~/.claude/settings.json` หรือโหมดสิทธิ์ของ Claude Code
 
 ### 0.17.1
 
