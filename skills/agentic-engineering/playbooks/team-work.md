@@ -11,11 +11,11 @@
 
 ## 1. ครั้งแรกใน repo (ทำครั้งเดียวต่อ repo)
 
-1. **ถามเรื่องนโยบาย AI ก่อนอย่างอื่น** ถามผู้ใช้ว่าบริษัทอนุญาตให้ใช้ AI กับโค้ดนี้ไหม ใช้เครื่องมือไหนได้ และห้ามส่งอะไร ถ้าผู้ใช้ยังไม่รู้ ให้ร่างคำถามสั้น ๆ ให้ผู้ใช้ไปถาม mentor ระหว่างรอคำตอบ ให้อ่านและอธิบายโค้ดได้ แต่ไม่แตะไฟล์ความลับ ถามรวมไปด้วยว่าเก็บแผนผังระบบไว้ในบอร์ด Whiteboard ของ Claude ได้ไหม (`playbooks/board.md`) ถ้าไม่ได้หรือยังไม่รู้ ใช้ทางสำรองที่เป็นไฟล์ในเครื่อง
+1. **ถามเรื่องนโยบาย AI ก่อนอย่างอื่น** ถามผู้ใช้ว่าบริษัทอนุญาตให้ใช้ AI กับโค้ดนี้ไหม ใช้เครื่องมือไหนได้ และห้ามส่งอะไร ถ้าผู้ใช้ยังไม่รู้ ให้ร่างคำถามสั้น ๆ ให้ผู้ใช้ไปถาม mentor ระหว่างรอคำตอบ ให้อ่านและอธิบายโค้ดได้ แต่ไม่แตะไฟล์ความลับ ถามรวมไปด้วยว่าจดโน้ตอธิบายระบบไว้ในเครื่องตัวเองได้ไหม (สมองกลาง Obsidian ตาม `playbooks/board.md` อยู่นอก repo) และ vault นั้นห้าม sync ขึ้นคลาวด์ส่วนตัว (Obsidian Sync, iCloud, Google Drive, GitHub ส่วนตัว) เว้นแต่บริษัทอนุญาต ระหว่างที่ยังไม่รู้ เขียนลง vault ได้แต่เตือนผู้ใช้หนึ่งบรรทัดให้ปิด sync ของ vault นั้น
 2. **สำรวจกติกาใน turn เดียว** (ls และ grep ก่อน อ่านเฉพาะช่วงที่ใช้): `README`, `CONTRIBUTING.md`, `CODEOWNERS`, PR template, `.github/workflows/` (CI รันอะไร), config ของ lint/format/commitlint, `git log --oneline -20` (รูปแบบและภาษา commit), `git branch -r | head` (ชื่อ branch) และภาษาของคอมเมนต์ในไฟล์ใกล้งาน
 3. **สรุป "กติกาทีม" ไม่เกิน 10 บรรทัด** ให้ผู้ใช้ยืนยัน: ชื่อ branch, รูปแบบและภาษาของ commit, PR template และภาษา, ภาษาคอมเมนต์, คำสั่ง test/lint/build, ใครรีวิว, ระบบ ticket ข้อที่หาไม่เจอให้ใส่เป็น "คำถามสำหรับ mentor" แทนการเดา
-4. **เก็บไฟล์ส่วนตัวไม่ให้หลุดเข้า repo ทีม** ไฟล์ของสกิลนี้ (`docs/requirements/`, `docs/handoff/`, `docs/progress.md`, `docs/board.md`, `docs/system-map.md`, `.learning/`) และโน้ตกติกาทีม `docs/team-rules.md` เป็นของผู้ใช้คนเดียว
-   - เช็กก่อนว่าทีมไม่ได้ใช้ path พวกนี้อยู่แล้ว: `git ls-files docs/requirements docs/handoff docs/progress.md docs/team-rules.md docs/board.md docs/system-map.md .learning | head` ถ้าชน ให้ใช้ `.personal/` แทน `docs/` ทุกที่ในงานนี้
+4. **เก็บไฟล์ส่วนตัวไม่ให้หลุดเข้า repo ทีม** ไฟล์ของสกิลนี้ (`docs/requirements/`, `docs/handoff/`, `docs/progress.md`, `.learning/`) และโน้ตกติกาทีม `docs/team-rules.md` เป็นของผู้ใช้คนเดียว
+   - เช็กก่อนว่าทีมไม่ได้ใช้ path พวกนี้อยู่แล้ว: `git ls-files docs/requirements docs/handoff docs/progress.md docs/team-rules.md .learning | head` ถ้าชน ให้ใช้ `.personal/` แทน `docs/` ทุกที่ในงานนี้
    - เพิ่ม path ลงใน `.git/info/exclude` (ignore เฉพาะเครื่องนี้ ไม่ถูก commit) **ห้ามแก้ `.gitignore` ของทีม** เพราะเป็นไฟล์ที่ใช้ร่วมกัน
    - ทีมอยากได้เอกสารแบบนี้ใน repo (เช่นมี `docs/adr/` อยู่แล้ว) ให้เขียนตามรูปแบบของทีมแทน
    - บนคลาวด์ (`CLAUDE_CODE_REMOTE=true`) ไฟล์ที่ exclude จะไม่ถูก push ให้ส่งไฟล์ให้ผู้ใช้ก่อนจบเซสชัน
