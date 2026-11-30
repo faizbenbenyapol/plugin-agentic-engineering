@@ -202,7 +202,7 @@ export function calcTotalSatang(items: CartItem[], coupon: Coupon | null): numbe
 | "ทดสอบฉัน" | ถาม 3–5 ข้อจากโค้ดของคุณเอง |
 | "ให้ฉันลองเขียน" | Claude เว้นชิ้นเล็กไว้เป็น `TODO(human)` ให้คุณเขียน แล้วรันตรวจให้ |
 | "จดบันทึก" / "เก็บบันทึก" | เปิดสมุดบันทึก / commit สมุดขึ้น branch งาน |
-| "ซิงก์บอร์ด" / "ปิดบอร์ด" / "เปิดบอร์ด" | จัดการบอร์ดกลาง Whiteboard |
+| "ซิงก์บอร์ด" / "ปิดบอร์ด" / "เปิดบอร์ด" | ซิงก์ หรือปิด/เปิดสมองกลาง (ต้องติดตั้ง [obsidian-brain](https://github.com/faizbenbenyapol/plugin-obsidian-ai-memory)) |
 
 </details>
 
