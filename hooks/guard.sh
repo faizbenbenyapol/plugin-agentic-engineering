@@ -46,7 +46,13 @@ emit() {
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"%s","permissionDecisionReason":"ด่านอันตราย (agentic-engineering): %s"}}\n' "$1" "$2"
   exit 0
 }
-deny() { emit deny "$1 คำสั่งนี้ถูกปิดกั้น ถ้าจำเป็นจริง ให้ผู้ใช้อ่านการ์ดด่านแล้วรันเองนอก Claude"; }
+# คำสั่งที่มี heredoc (<<) มักเป็นการเขียนไฟล์ที่ข้อความแค่พูดถึงคำสั่งอันตราย จึงลดจากปิดกั้นเป็นถาม ผู้ใช้ยังต้องกดอนุญาตเอง
+deny() {
+  case "$cmd" in
+    *'<<'*) emit ask "$1 (เจอในคำสั่งที่มี heredoc อาจเป็นแค่ข้อความในไฟล์ ตรวจให้แน่ก่อน)" ;;
+  esac
+  emit deny "$1 คำสั่งนี้ถูกปิดกั้น ถ้าจำเป็นจริง ให้ผู้ใช้อ่านการ์ดด่านแล้วรันเองนอก Claude"
+}
 ask()  { emit ask "$1 ดูการ์ดด่านในแชทก่อน แล้วค่อยกดอนุญาตถ้าตรงกับที่ตกลงไว้"; }
 m()  { printf '%s' "$cmd" | grep -Eq -- "$1"; }   # ตรงตัวพิมพ์ ใช้กับคำสั่ง shell
 mi() { printf '%s' "$cmd" | grep -Eiq -- "$1"; }  # ไม่สนตัวพิมพ์ ใช้กับ SQL
@@ -57,7 +63,7 @@ C='(^|[;&|(`]|[[:space:]])'   # จุดเริ่มคำสั่ง: ต�
 m "${C}rm${S}(-[[:alnum:]-]+${S})*(/|~|\\\$HOME|\\\$\\{HOME\\})/?\\*?([[:space:];&|\"]|$)" && deny "ลบทั้งเครื่องหรือทั้งโฟลเดอร์ home"
 m "${C}(mkfs(\\.[[:alnum:]]+)?|diskutil${S}(erase|zero|partition)|format${S}[A-Za-z]:)" && deny "ล้างหรือฟอร์แมตดิสก์"
 m "${C}dd${S}.*of=/dev/" && deny "เขียนทับอุปกรณ์ดิสก์โดยตรง"
-m "git${S}.*--no-verify" && deny "--no-verify ข้ามการตรวจของทีม ผิดกติกาของด่าน"
+m "git${S}(commit|push|merge|rebase|am|cherry-pick|revert|pull)${S}[^;&|]*--no-verify" && deny "--no-verify ข้ามการตรวจของทีม ผิดกติกาของด่าน"
 
 # ---------- 🟠 ฐานข้อมูลและข้อมูล ----------
 mi "(^|[^[:alnum:]_])drop${S}(table|database|schema|index|view|column|collection|user|role|owned)([^[:alnum:]_]|$)" && ask "SQL DROP ลบโครงสร้างหรือข้อมูลถาวร"
